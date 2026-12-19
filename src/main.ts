@@ -327,12 +327,23 @@ function render(): void {
     statCount.textContent = `${stats.count}営業日`;
 
     renderRateChart(chartContainer, rates, stats);
-  } else if (state.loading) {
-    statusBar.innerHTML = `<span class="source-badge">読み込み中...</span>`;
-    chartContainer.innerHTML = `<div class="loading-box">Frankfurter APIからデータを取得中...</div>`;
   } else {
-    statusBar.innerHTML = '';
-    chartContainer.innerHTML = `<div class="chart-empty">データを表示できません</div>`;
+    statHigh.textContent = '—';
+    statHighDate.textContent = '—';
+    statLow.textContent = '—';
+    statLowDate.textContent = '—';
+    statLatest.textContent = '—';
+    statLatestDate.textContent = '—';
+    statAvg.textContent = '—';
+    statCount.textContent = '—';
+
+    if (state.loading) {
+      statusBar.innerHTML = `<span class="source-badge">読み込み中...</span>`;
+      chartContainer.innerHTML = `<div class="loading-box">Frankfurter APIからデータを取得中...</div>`;
+    } else {
+      statusBar.innerHTML = '';
+      chartContainer.innerHTML = `<div class="chart-empty">データを表示できません</div>`;
+    }
   }
 
   updateConversionDisplay();
@@ -343,6 +354,10 @@ async function loadPeriod(forceRefresh = false): Promise<void> {
     abortController.abort();
   }
   abortController = new AbortController();
+
+  if (state.result && (state.result.from !== state.from || state.result.to !== state.to)) {
+    state.result = null;
+  }
 
   state.loading = true;
   state.error = null;
