@@ -324,7 +324,7 @@ function render(): void {
     statLatest.innerHTML = `${stats.latest.rate.toFixed(2)}<span class="stat-unit">円</span>`;
     statLatestDate.textContent = stats.latest.date;
     statAvg.innerHTML = `${stats.average.toFixed(2)}<span class="stat-unit">円</span>`;
-    statCount.textContent = `${stats.count}営業日`;
+    statCount.textContent = `${stats.count}日`;
 
     renderRateChart(chartContainer, rates, stats);
   } else {
